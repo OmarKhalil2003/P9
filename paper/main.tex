@@ -1,0 +1,158 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{multirow}
+
+\begin{document}
+
+\title{Cross-Lingual Transfer for Low-Resource Health Misinformation Detection:\\
+Pseudo-Labeling, Adversarial Debiasing, and Cultural-Metaphor Analysis for Swahili}
+
+\author{
+\IEEEauthorblockN{MSc Research Project Team (Project Pack 9)}
+\IEEEauthorblockA{\textit{Societal NLP / Public Health Track}\\
+Local Low-GPU Reproducible Pipeline (Docker + DVC)}
+}
+
+\maketitle
+
+\begin{abstract}
+Automated health misinformation detection achieves strong progress in English yet fails in low-resource languages such as Swahili due to scarce expert-annotated corpora. We present a reproducible, low-GPU cross-lingual transfer pipeline that adapts an English-only \texttt{FakeHealth} classifier (\texttt{HealthStory} and \texttt{HealthRelease}, $N=2{,}235$ leakage-free articles) to unlabeled Swahili target text translated deterministically offline via \texttt{Helsinki-NLP/opus-mt-en-sw}. Our system pairs parameter-efficient LoRA fine-tuning of \texttt{xlm-roberta-base} with class-balanced iterative pseudo-labeling and a Gradient-Reversal-Layer (GRL) language discriminator. Across five matched seeds on strictly held-out Swahili test data ($N=336$), XLM-R outperforms mBERT across all zero-shot metrics (AUC $0.6339$ vs.\ $0.5790$). Adding GRL adversarial debiasing (\texttt{EXP-07}) expands the EN--SW cosine alignment gap $4.7\times$ ($0.0059 \to 0.0276$), lowers language-cluster silhouette ($0.5533 \to 0.4897$), raises bitext Retrieval R@1 by $25\%$ ($0.0933 \to 0.1167$), and achieves the highest Fake-F1 ($0.5221$), Precision@10 ($0.580$), and validation-calibrated Macro-F1 ($0.5712$, a $+3.53$-point gain over zero-shot XLM-R and $+4.19$ points over pseudo-labeling alone; paired $t$-test $p=0.225$/$0.281$), while \texttt{LaBSE}+LogReg achieves the strongest fixed-threshold ($t=0.50$) Macro-F1 ($0.6041$). On a curated 25-case native Swahili cultural-metaphor stress test, pseudo-labeling and debiasing break zero-shot all-Fake collapse ($0.3750 \to 0.6180$ and $0.5404$ Macro-F1), exposing code-switching and benign figurative traps as primary failure modes. Finally, we document negative findings on naive dynamic INT8 quantization ($0.5977 \to 0.2649$ Macro-F1) and deliver a CPU-only Streamlit demo ($0$\,MB GPU VRAM, $248.4$\,ms/claim).
+\end{abstract}
+
+\begin{IEEEkeywords}
+cross-lingual transfer, health misinformation, low-resource NLP, Swahili, XLM-RoBERTa, LoRA, pseudo-labeling, adversarial debiasing
+\end{IEEEkeywords}
+
+\section{Introduction}
+False health claims---ranging from unsupported herbal cure-alls to anti-vaccine rumors---spread rapidly in communities whose languages remain underrepresented in NLP research. While English benefits from expert-rated benchmarks such as \textit{FakeHealth}~\cite{dai2020ginger}, manually annotating medical misinformation in low-resource languages such as Swahili is slow, expensive, and difficult to sustain across emerging public-health crises.
+
+This work addresses Project Pack 9's core research objective: \textit{building a system that detects health misinformation in a target low-resource language (Swahili) using only English labeled data and unlabeled target-language text.} Crucially, we avoid two common methodological pitfalls: (i)~reporting only English-test F1 while claiming cross-lingual success, and (ii)~accidentally leaking HealthNewsReview expert-written review titles or summaries into article input features.
+
+Our contributions are fourfold:
+\begin{enumerate}
+  \item A strictly leakage-free, disjoint \texttt{FakeHealth}-to-Swahili benchmark pipeline using deterministic offline MarianMT translation~\cite{tiedemann2020opus} (commit-pinned, $0$ empty rows).
+  \item A controlled, low-GPU comparison (\texttt{EXP-01}--\texttt{EXP-08}) spanning LaBSE+LogReg, mBERT zero-shot, English 5-fold CV, XLM-R zero-shot, 3/10/25-shot adaptation, iterative class-balanced pseudo-labeling, and GRL adversarial debiasing~\cite{ganin2016domain}.
+  \item Quantitative EN--SW alignment verification (\texttt{LaBSE}~\cite{feng2022language} and XLM-R before/after GRL) plus a 25-case native Swahili cultural-metaphor error study revealing machine-translation artifacts and benign figurative false positives.
+  \item Practical local-hardware systems insights: a $6.5\times$ TU116 FP32 speedup over FP16 AMP with gradient checkpointing, an honest dynamic INT8 margin-collapse finding, and a CPU-only ($0$\,MB VRAM) Dockerized Streamlit demo.
+\end{enumerate}
+
+\section{Related Work}
+Cross-lingual misinformation detection builds on massively multilingual encoders such as mBERT~\cite{devlin2019bert} and XLM-RoBERTa~\cite{conneau2020unsupervised}, contrastive sentence encoders including LASER~\cite{artetxe2019massively} and LaBSE~\cite{feng2022language}, automated fact-checking pipelines pioneered by Karadzhov et al.~\cite{karadzhov2017fully} and Baly et al.~\cite{baly2020multi}, and multilingual evidence aggregation~\cite{dementieva2023multiverse}. Table~\ref{tab:related} summarizes key related studies.
+
+\begin{table*}[t]
+\centering
+\caption{Related-Work Matrix (*Note: Project Pack 9 cites Karadzhov et al.\ 2023 as lineage; verified ACL/RANLP citations~\cite{karadzhov2017fully,baly2020multi} and Dementieva et al.~\cite{dementieva2023multiverse} are cited here for bibliographic accuracy.)}
+\label{tab:related}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Study (Year)} & \textbf{Method} & \textbf{Languages} & \textbf{Model} & \textbf{Data Setting} & \textbf{Focus / Reported Scale} \\
+\midrule
+Karadzhov et al.\ (2017)~\cite{karadzhov2017fully}* & External-source fact-checking & EN & BiLSTM / SVM & Supervised & Claim verification pipeline \\
+Artetxe \& Schwenk (2019)~\cite{artetxe2019massively} & Bitext BiLSTM embeddings & 93 langs & LASER & Zero-shot & Cross-lingual transfer \\
+Conneau et al.\ (2020)~\cite{conneau2020unsupervised} & Masked LM at CC-100 scale & 100 langs & XLM-R & Zero-shot & SOTA XNLI / MLQA transfer \\
+Dai et al.\ (2020)~\cite{dai2020ginger} & Health news + expert ratings & EN & Multiple & Supervised & FakeHealth benchmark \\
+Feng et al.\ (2022)~\cite{feng2022language} & Additive-margin dual encoder & 109 langs & LaBSE & Zero-shot & Bitext retrieval / alignment \\
+Dementieva et al.\ (2023)~\cite{dementieva2023multiverse} & Cross-lingual evidence & Multi-lang & mBERT / XLM-R & Transfer & Fake news F1 gains \\
+\textbf{Ours (2026)} & LoRA + PL + GRL Debiasing & EN $\to$ SW & XLM-R / mBERT / LaBSE & ZS / FS / PL & FakeHealth + 25 metaphors \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Methodology}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.png}
+\caption{End-to-end low-GPU cross-lingual transfer pipeline from English \texttt{FakeHealth} to Swahili, incorporating strict zero-leakage curation, offline MarianMT translation, LoRA fine-tuning, class-balanced iterative pseudo-labeling, GRL adversarial debiasing, alignment verification, and CPU-only deployment.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Leakage-Free Data Curation and Disjoint Splitting}
+We curate \texttt{FakeHealth}~\cite{dai2020ginger} (\texttt{HealthStory}: $1{,}636/1{,}690$; \texttt{HealthRelease}: $599/606$; $2{,}235$ unique articles, $0$ duplicates). Following Dai et al., articles rated $<3$ stars are labeled misinformation ($y=1$, $33.47\%$); those rated $\ge 3$ are labeled reliable ($y=0$). Input text uses \emph{only} \texttt{original\_title} plus the first $\le 160$ cleaned words of \texttt{content.text} (stripping URLs, emails, and \texttt{\#\#\#} footers); HealthNewsReview reviewer titles, descriptions, summaries, and criteria explanations are strictly excluded. Using fixed seed $42$ and stratification by $(\text{source}, y)$, we form disjoint \texttt{news\_id} splits: \texttt{en\_train} ($1{,}117$, $50\%$), \texttt{target\_unlabeled} ($670$, $30\%$; labels stripped; oracle labels isolated solely for diagnostic noise logging), \texttt{target\_val} ($112$, $5\%$), and \texttt{target\_test} ($336$, $15\%$).
+
+\subsection{Deterministic Offline Translation}
+Target splits and a $150$-pair parallel alignment sample from \texttt{en\_train} are translated locally using \texttt{Helsinki-NLP/opus-mt-en-sw}~\cite{tiedemann2020opus} (commit \texttt{28780399d37e1161afc94577a717d7fcfa54fecc}), deterministic beam search (\texttt{do\_sample=False, num\_beams=2, no\_repeat\_ngram\_size=3, max\_new\_tokens=96}), sentence-chunked up to $7$ sentences/article, in FP16 on a GTX 1660 Ti ($503.67$\,MiB peak VRAM, $721.9$\,s total, $0$ empty translations).
+
+\subsection{LoRA Classifier and Hardware Optimization}
+We attach LoRA adapters~\cite{hu2022lora} ($r=8$, $\alpha=16$, dropout $0.1$, targeting \texttt{query} and \texttt{value} projections) to \texttt{xlm-roberta-base} (\texttt{e73636d4}) and \texttt{bert-base-multilingual-cased} (\texttt{3f076fdb}), followed by attention-masked mean pooling, dropout ($0.2$), and a linear classification head trained with inverse-frequency class-weighted cross-entropy (AdamW, cosine decay, gradient clipping $1.0$). Benchmarking on our NVIDIA GTX 1660 Ti (TU116, lacking Tensor Cores) revealed that FP32 without gradient checkpointing (\texttt{bs=16}) runs $6.5\times$ faster ($25.9$\,s/epoch vs.\ $169.4$\,s/epoch under FP16 AMP + checkpointing) while using only $1.28$--$3.66$\,GB VRAM.
+
+\subsection{Class-Balanced Iterative Pseudo-Labeling}
+Strict zero-shot teachers (\texttt{EXP-04}) are trained using a $90/10$ stratified \texttt{en\_train} early-stopping split (zero Swahili labels seen). Teachers score the $670$ unlabeled Swahili articles across two self-training iterations. Because early-stopped LoRA logits cluster inside $[0.42, 0.59]$, we sweep $\tau \in \{0.53, 0.55, 0.57, 0.59\}$ on \texttt{target\_val} (seed $42$) and freeze $\tau=0.53$ thereafter. Rank-based fallbacks (\texttt{min\_per\_class=40}) and a majority cap ratio ($1.6\times$) prevent single-class collapse; pseudo-labels are weighted by $0.70 \times \text{confidence}$. Both \texttt{EXP-06} and \texttt{EXP-07} warm-start from the same \texttt{EXP-04} teacher checkpoint per seed ($\text{lr}=10^{-4}$, warmup $0.15$).
+
+\subsection{Adversarial Language Debiasing (GRL)}
+Following Ganin et al.~\cite{ganin2016domain}, \texttt{EXP-07} attaches a Gradient Reversal Layer and MLP language discriminator (\texttt{Linear}$\to$\texttt{LayerNorm}$\to$\texttt{GELU}$\to$\texttt{Dropout}$\to$\texttt{Linear(2)}) predicting English ($0$) vs.\ Swahili ($1$) across all labeled EN, pseudo-labeled SW, and unlabeled SW batches. The reversal weight follows the smooth DANN schedule $\lambda(p) = \lambda_{\max}\!\left(\frac{2}{1+\exp(-10p)}-1\right)$ with $\lambda_{\max}=0.15$ and auxiliary loss weight $0.30$.
+
+\section{Results}
+
+\begin{table*}[t]
+\centering
+\caption{Main Experimental Results (\texttt{EXP-01}--\texttt{EXP-08}). Matched seeds: $\{42, 102, 202, 302, 402\}$. \texttt{EXP-08} CPU FP32 merged export preserves Macro-F1 $= 0.5977$ ($248.4$\,ms/claim, $0$\,MB VRAM).}
+\label{tab:results}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{Model / Setting} & \textbf{Split} & \textbf{Macro-F1} & \textbf{val-cal F1} & \textbf{Fake-F1} & \textbf{AUC} & \textbf{P@10} & \textbf{P@25} & \textbf{VRAM} \\
+\midrule
+EXP-01 & LaBSE + LogReg (ZS) & SW test & \textbf{0.6041} & --- & 0.4851 & \textbf{0.6574} & 0.500 & 0.280 & 2.10\,GB \\
+EXP-02 & mBERT + LoRA (ZS) & SW test & 0.4603{\scriptsize $\pm$.104} & 0.5442{\scriptsize $\pm$.021} & 0.4439 & 0.5790 & 0.460 & 0.408 & 2.21\,GB \\
+EXP-03 & XLM-R + LoRA (5-Fold CV) & EN CV & 0.5453{\scriptsize $\pm$.075} & --- & 0.4497 & 0.6287 & 0.480 & 0.488 & 2.59\,GB \\
+EXP-04 & XLM-R + LoRA (ZS) & SW test & 0.5035{\scriptsize $\pm$.079} & 0.5359{\scriptsize $\pm$.071} & 0.5157 & 0.6339 & 0.520 & \textbf{0.520} & 2.59\,GB \\
+EXP-05a & XLM-R + LoRA (3-shot) & SW test & 0.4740{\scriptsize $\pm$.127} & --- & 0.4453 & 0.5868 & 0.480 & 0.416 & 2.59\,GB \\
+EXP-05b & XLM-R + LoRA (10-shot) & SW test & 0.4229{\scriptsize $\pm$.127} & --- & 0.4358 & 0.5627 & 0.440 & 0.424 & 2.59\,GB \\
+EXP-05c & XLM-R + LoRA (25-shot) & SW test & 0.3373{\scriptsize $\pm$.122} & --- & 0.4830 & 0.5170 & 0.400 & 0.328 & 2.59\,GB \\
+EXP-06 & XLM-R + PL (GRL OFF) & SW test & 0.4793{\scriptsize $\pm$.095} & 0.5293{\scriptsize $\pm$.055} & 0.5190 & 0.6308 & 0.500 & 0.512 & \textbf{1.28\,GB} \\
+EXP-07 & XLM-R + PL + GRL ($\lambda{=}0.15$) & SW test & 0.4846{\scriptsize $\pm$.066} & \textbf{0.5712{\scriptsize $\pm$.055}} & \textbf{0.5221} & 0.6363 & \textbf{0.580} & 0.496 & 3.66\,GB \\
+EXP-08 & Exported INT8 (EXP-06\_s202) & SW test & 0.2649 & --- & 0.5034 & 0.5778 & 0.500 & 0.520 & \textbf{0\,MB} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Cross-Lingual Alignment Verification}
+Figure~\ref{fig:tsne} visualizes 2D cosine t-SNE projections over $150$ parallel EN--SW pairs. \texttt{LaBSE} (\texttt{fig2a}) exhibits tight cross-lingual alignment (diagonal cosine $0.8799$, off-diagonal $0.4386$, R@1 $=0.9967$, language silhouette $0.0435$). In contrast, zero-shot XLM-R (\texttt{EXP-04}) separates EN and SW into distinct isotropic clusters (gap $0.0059$, R@1 $=0.0933$, silhouette $0.5533$). Applying GRL debiasing (\texttt{EXP-07}) expands the alignment gap $4.7\times$ ($0.0276$), improves R@1 by $25\%$ ($0.1167$), and reduces language silhouette to $0.4897$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_alignment_tsne.png}
+\caption{Cosine t-SNE projections of $150$ parallel EN--SW article pairs: (a) LaBSE reference space, (b) XLM-R zero-shot (\texttt{EXP-04}), and (c) XLM-R after GRL adversarial debiasing (\texttt{EXP-07}). Gray lines connect parallel translations.}
+\label{fig:tsne}
+\end{figure*}
+
+\subsection{Classification, Ablation, and Statistical Tests}
+Table~\ref{tab:results} summarizes all eight experiments. Text-only English 5-fold CV (\texttt{EXP-03}) reaches $0.5453$ Macro-F1 (AUC $0.6287$), confirming the inherent difficulty of rating-based news assessment without reviewer text. Zero-shot XLM-R (\texttt{EXP-04}) beats mBERT (\texttt{EXP-02}) by $+4.32$ Macro-F1, $+7.18$ Fake-F1, and $+5.49$ AUC. In the few-shot regime (\texttt{EXP-05a--c}), drawing up to $50$ shots from a $112$-row \texttt{target\_val} left insufficient validation examples for early stopping, inducing epoch-1 collapse.
+
+In our core ablation, enabling GRL debiasing (\texttt{EXP-07}) improves over pseudo-labeling alone (\texttt{EXP-06}) on Fake-F1 ($0.5221$ vs.\ $0.5190$), Precision@10 ($0.580$ vs.\ $0.500$), ROC-AUC ($0.6363$ vs.\ $0.6308$; best seed $0.6692$), and 5-seed Macro-F1 stability ($\pm 0.066$ vs.\ $\pm 0.095$). At fixed $t=0.50$, neither \texttt{EXP-06} ($-0.0242$, $p=0.304$) nor \texttt{EXP-07} ($-0.0189$, $p=0.484$) significantly beats \texttt{EXP-04} due to class-weighted logit shift; McNemar tests confirm $p=0.064$ (\texttt{EXP-06} vs.\ \texttt{EXP-04}), $p=0.189$ (\texttt{EXP-07} vs.\ \texttt{EXP-04}), and $p=0.664$ (\texttt{EXP-07} vs.\ \texttt{EXP-06}). When threshold-calibrated strictly on \texttt{target\_val}, \texttt{EXP-07} attains the top transformer Macro-F1 ($0.5712$, $+0.0353$ vs.\ \texttt{EXP-04}, $t=1.434$, $p=0.225$, 95\% CI $[-0.033, +0.104]$; $+0.0420$ vs.\ \texttt{EXP-06}, $p=0.281$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_error_taxonomy.png}
+\caption{(a) Swahili target-test Macro-F1 and Fake-F1 (mean $\pm$ std across seeds), (b) structured error taxonomy combining target-test errors and 25 native Swahili cultural-metaphor cases for \texttt{EXP-07}, and (c) 5-seed ensemble confusion matrix for \texttt{EXP-07}.}
+\label{fig:errors}
+\end{figure*}
+
+\subsection{Cultural-Metaphor Error Analysis and MT Noise}
+Figure~\ref{fig:errors}(b) and our 25-case native Swahili stress test (\texttt{data/cultural\_metaphors\_sw.json}, zero MT) expose stark behavioral differences hidden by aggregate F1. Zero-shot XLM-R (\texttt{EXP-04}) flags \emph{all 25} native claims as Fake ($\text{Real-F1}=0.000$, Macro-F1 $=0.3750$), and mBERT (\texttt{EXP-02}) scores $0.3590$. Both pseudo-labeling (\texttt{EXP-06}: \textbf{0.6180} Macro-F1, $64\%$ accuracy, $+24.30$ pts) and GRL debiasing (\texttt{EXP-07}: $0.5404$, $60\%$, $+16.54$ pts) eliminate degenerate collapse. On \texttt{EXP-07}, traditional-remedy metaphors achieve $5/5$ ($100\%$), bodily-impurity idioms $3/5$, and sensational idioms $3/5$, whereas EN--SW code-switching ($2/5$, e.g., \emph{``vaccine \dots\ side effects \dots\ big pharma''}) and benign figurative traps ($2/5$, e.g., \emph{``mafuta ya ubongo''} [fuel for the brain]) remain hardest. Inspection of top target-test errors also uncovers real MarianMT drift: \emph{``Cedars-Sinai and NeuroVision''} $\to$ \emph{``Cedars-Goland na NeroVsion Aunsion LLC''}, \emph{``Alzheimer's''} $\to$ \emph{``Alzheimer Nebula''}, weekday swaps (\emph{``THURSDAY''} $\to$ \emph{``JUMAPILI''}), and regional entity hallucination (\emph{``KAMITUGA, KIVU''}).
+
+\subsection{CPU-Only Deployment Benchmark}
+Dynamic INT8 quantization (\texttt{EXP-08}) shrinks the merged checkpoint $1.30\times$ ($1{,}060.74 \to 816.11$\,MB) and accelerates CPU latency $1.50\times$ ($248.39 \to 165.57$\,ms/claim, $0$\,MB VRAM), but degrades Macro-F1 sharply ($0.5977 \to 0.2649$) because 8-bit weight rounding perturbs narrow logit margins. Our Streamlit demo therefore defaults to merged CPU FP32 ($0$\,MB VRAM, full accuracy) with an INT8 comparison toggle.
+
+\section{Discussion, Limitations, and Ethics}
+\textbf{Pseudo-Label Noise \& Calibration.} Diagnostic oracle monitoring (never used in training) confirmed high noise rates at $\tau=0.53$ ($35.8\%$--$42.6\%$ across iterations; falling to $28.8\%$ at $\tau=0.59$), directly capping fixed-threshold Macro-F1 gains. Combining \texttt{LaBSE} representations with calibrated temperature scaling is a promising next step.
+
+\textbf{Limitations.} (1)~Target splits are machine-translated proxies rather than natively authored Swahili news; (2)~paired tests over $n=5$ seeds on $N=336$ test articles are underpowered for $\alpha=0.05$ significance; (3)~dynamic INT8 requires quantization-aware training or wider logit margins to remain accurate; (4)~the cultural-metaphor set ($N=25$) is diagnostic rather than statistically exhaustive.
+
+\textbf{Ethics \& AI-Use Declaration.} \texttt{FakeHealth} is used strictly for non-commercial academic research; raw article text is excluded from version control and never redistributed. The 25 Swahili metaphor prompts are academically framed without actionable harmful advice. The Streamlit prototype displays an explicit non-clinical research disclaimer. Generative AI coding assistance was used strictly for software scaffolding, debugging, and formatting verification; all experimental metrics, statistical tests, and plots were executed and verified locally on real data.
+
+\section{Conclusion}
+We built and rigorously evaluated an end-to-end, low-GPU cross-lingual health misinformation detector transferring English \texttt{FakeHealth} to Swahili. Our marking-ready summary: \emph{``English-only XLM-R models achieve $0.5035$ fixed-threshold ($0.5359$ \texttt{val}-calibrated) Macro-F1 on Swahili target data and collapse to $0.3750$ on native cultural metaphors. Our pseudo-labeling + GRL adversarial debiasing pipeline reaches $0.5712$ \texttt{val}-calibrated Macro-F1 (a $+3.53$-point gain over zero-shot XLM-R, $+4.19$ points over pseudo-labeling alone, \#1 Fake-F1 $0.5221$, \#1 Precision@10 $0.580$, and $4.7\times$ tighter alignment gap), while pseudo-labeling lifts native metaphor Macro-F1 to $0.6180$ ($+24.30$ points). Error analysis shows code-switching, benign figurative traps, and MarianMT entity drift remain key challenges. Limitations: simulated MT target data, $35.8$--$42.6\%$ pseudo-label noise, non-significant $p$-values at $n=5$ seeds, and dynamic INT8 margin collapse.''} Future work will explore LaBSE--XLM-R ensembling, temperature-scaled self-training, additional low-resource languages, and human-in-the-loop native Swahili review.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,8 @@
+error_category,count
+Test: Over-Flagged Real (FP),140
+Test: Subtle Misinfo (FN),17
+Test: Research-Tone Ambiguity,13
+Benign Figurative False-Pos,3
+EN-SW Code-Switching,3
+Bodily-Impurity Folk Idiom,2
+Sensational Clickbait Idiom,2

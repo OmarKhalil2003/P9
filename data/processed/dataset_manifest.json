@@ -1,0 +1,63 @@
+{
+  "dataset": "FakeHealth (Dai et al., 2020)",
+  "source_url": "https://github.com/EnyanDai/FakeHealth/archive/refs/heads/master.zip",
+  "license_note": "Non-commercial academic research use only; raw text excluded from Git.",
+  "label_definition": "rating < 3 -> 1 (Misinformation/Fake); rating >= 3 -> 0 (Reliable/Real)",
+  "leakage_prevention": "Features built strictly from original_title + lead body (<=160 words). HealthNewsReview reviewer title, description, summary, and criteria excluded. Disjoint news_id stratified split across en_train, target_unlabeled, target_val, target_test.",
+  "split_seed": 42,
+  "total_unique_articles": 2235,
+  "splits": {
+    "en_train": {
+      "count": 1117,
+      "fake_count": 374,
+      "real_count": 743,
+      "fake_ratio": 0.3348,
+      "sources": {
+        "HealthStory": 818,
+        "HealthRelease": 299
+      },
+      "avg_words": 160.4
+    },
+    "target_unlabeled": {
+      "count": 670,
+      "fake_count": 224,
+      "real_count": 446,
+      "fake_ratio": 0.3343,
+      "sources": {
+        "HealthStory": 490,
+        "HealthRelease": 180
+      },
+      "avg_words": 160.4
+    },
+    "target_val": {
+      "count": 112,
+      "fake_count": 38,
+      "real_count": 74,
+      "fake_ratio": 0.3393,
+      "sources": {
+        "HealthStory": 82,
+        "HealthRelease": 30
+      },
+      "avg_words": 162.2
+    },
+    "target_test": {
+      "count": 336,
+      "fake_count": 112,
+      "real_count": 224,
+      "fake_ratio": 0.3333,
+      "sources": {
+        "HealthStory": 246,
+        "HealthRelease": 90
+      },
+      "avg_words": 159.7
+    }
+  },
+  "file_sha256": {
+    "en_train.csv": "5d196e3430c02f8828506a64c55da4af611dae4c9d7c0358f33defed65eebb8a",
+    "target_unlabeled_en.csv": "439a70129df1eba25367b685d8e3855922ec23b0f3bdd9e4fc4ffe208b0f066a",
+    "target_unlabeled_oracle_only.csv": "0e1fe889eb81842a820dbc6cca25c8363bc9f2173584f9c5433512c170d72b11",
+    "target_val_en.csv": "6a4139bf84c3240e3c5e67c7ada0183172e3161bd6c42a991c1559205a25ac58",
+    "target_test_en.csv": "a892f904b29f6b4d07a9591d52d3799aed3068098a6cf5cda07f6ce61b852c3f",
+    "alignment_parallel_en.csv": "e6a7932143f44161dc78451973197777c284e3264310afd90cc58849f083adc7"
+  }
+}

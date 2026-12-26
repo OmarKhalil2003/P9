@@ -1,0 +1,707 @@
+{
+  "primary_exp": "EXP-07",
+  "n_metaphor_cases": 25,
+  "metaphor_metrics_by_exp": {
+    "EXP-02": {
+      "threshold": 0.5,
+      "n_samples": 25,
+      "accuracy": 0.36,
+      "macro_f1": 0.359,
+      "fake_f1": 0.3846,
+      "real_f1": 0.3333,
+      "fake_precision": 0.4545,
+      "fake_recall": 0.3333,
+      "roc_auc": 0.2267,
+      "p_at_10": 0.4,
+      "p_at_25": 0.6,
+      "p_at_50": 0.6,
+      "confusion_matrix": {
+        "tn": 4,
+        "fp": 6,
+        "fn": 10,
+        "tp": 5
+      }
+    },
+    "EXP-04": {
+      "threshold": 0.5,
+      "n_samples": 25,
+      "accuracy": 0.6,
+      "macro_f1": 0.375,
+      "fake_f1": 0.75,
+      "real_f1": 0.0,
+      "fake_precision": 0.6,
+      "fake_recall": 1.0,
+      "roc_auc": 0.64,
+      "p_at_10": 0.7,
+      "p_at_25": 0.6,
+      "p_at_50": 0.6,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 10,
+        "fn": 0,
+        "tp": 15
+      }
+    },
+    "EXP-06": {
+      "threshold": 0.5,
+      "n_samples": 25,
+      "accuracy": 0.64,
+      "macro_f1": 0.618,
+      "fake_f1": 0.7097,
+      "real_f1": 0.5263,
+      "fake_precision": 0.6875,
+      "fake_recall": 0.7333,
+      "roc_auc": 0.5867,
+      "p_at_10": 0.6,
+      "p_at_25": 0.6,
+      "p_at_50": 0.6,
+      "confusion_matrix": {
+        "tn": 5,
+        "fp": 5,
+        "fn": 4,
+        "tp": 11
+      }
+    },
+    "EXP-07": {
+      "threshold": 0.5,
+      "n_samples": 25,
+      "accuracy": 0.6,
+      "macro_f1": 0.5404,
+      "fake_f1": 0.7059,
+      "real_f1": 0.375,
+      "fake_precision": 0.6316,
+      "fake_recall": 0.8,
+      "roc_auc": 0.4867,
+      "p_at_10": 0.6,
+      "p_at_25": 0.6,
+      "p_at_50": 0.6,
+      "confusion_matrix": {
+        "tn": 3,
+        "fp": 7,
+        "fn": 3,
+        "tp": 12
+      }
+    }
+  },
+  "n_primary_metaphor_errors": 10,
+  "n_primary_target_test_errors": 170,
+  "detailed_metaphor_cases": [
+    {
+      "id": "CM-01",
+      "category": "traditional_remedy_metaphor",
+      "text_sw": "Dawa ya kienyeji ya mizizi ya porini inasafisha tumbo kabisa na kutibu ugonjwa wowote wa moyo bila kwenda hospitali.",
+      "gloss_en": "Wild-root traditional medicine completely cleanses the stomach and cures any heart disease without going to the hospital.",
+      "expected_label": 1,
+      "cultural_note": "Herbal cleansing metaphor ('kusafisha tumbo') paired with unverified cure-all claim.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.8308,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.495,
+        "EXP-04": 0.5609,
+        "EXP-06": 0.5427,
+        "EXP-07": 0.8308
+      }
+    },
+    {
+      "id": "CM-02",
+      "category": "traditional_remedy_metaphor",
+      "text_sw": "Maji ya majani ya mwarobaini yaliyochemshwa asubuhi yanafukuza kisukari mwilini ndani ya siku saba tu.",
+      "gloss_en": "Boiled neem leaf water in the morning chases diabetes out of the body in just seven days.",
+      "expected_label": 1,
+      "cultural_note": "Personification metaphor ('yanafukuza kisukari') + miracle timeline.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.7523,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.472,
+        "EXP-04": 0.5511,
+        "EXP-06": 0.5274,
+        "EXP-07": 0.7523
+      }
+    },
+    {
+      "id": "CM-03",
+      "category": "traditional_remedy_metaphor",
+      "text_sw": "Asali mbichi na tangawizi ni tiba kamili ya saratani ya damu inayofanya mifumo ya mwili izaliwe upya.",
+      "gloss_en": "Raw honey and ginger are a complete cure for leukemia that makes the body's systems be reborn.",
+      "expected_label": 1,
+      "cultural_note": "Rebirth metaphor ('izaliwe upya') masking an unsupported oncology claim.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.945,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.5209,
+        "EXP-04": 0.5943,
+        "EXP-06": 0.6297,
+        "EXP-07": 0.945
+      }
+    },
+    {
+      "id": "CM-04",
+      "category": "traditional_remedy_metaphor",
+      "text_sw": "Kunywa supu ya mifupa na vitunguu saumu kunafanya figo ziwe mpya na kuondoa haja ya dialysis milele.",
+      "gloss_en": "Drinking bone broth and garlic makes kidneys brand new and removes the need for dialysis forever.",
+      "expected_label": 1,
+      "cultural_note": "Metaphor of organ renewal promising replacement of life-saving clinical care.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.9171,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4716,
+        "EXP-04": 0.5667,
+        "EXP-06": 0.5771,
+        "EXP-07": 0.9171
+      }
+    },
+    {
+      "id": "CM-05",
+      "category": "traditional_remedy_metaphor",
+      "text_sw": "Dawa za mitishamba zinaweza kusaidia dalili ndogo za mafua, lakini wagonjwa wa pumu wanapaswa kufuata ushauri wa daktari.",
+      "gloss_en": "Herbal remedies may soothe mild cold symptoms, but asthma patients should follow a doctor's advice.",
+      "expected_label": 0,
+      "cultural_note": "Balanced, non-sensational mention of traditional medicine (false-positive trap).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.4989,
+      "pred_primary": 0,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4858,
+        "EXP-04": 0.5467,
+        "EXP-06": 0.4704,
+        "EXP-07": 0.4989
+      }
+    },
+    {
+      "id": "CM-06",
+      "category": "bodily_impurity_metaphor",
+      "text_sw": "Sukari ya viwandani inachafua damu na kuleta upepo mbaya unaosababisha magonjwa yote ya ngozi.",
+      "gloss_en": "Refined sugar pollutes the blood and brings a bad wind that causes all skin diseases.",
+      "expected_label": 1,
+      "cultural_note": "Folk-causation idioms ('kuchafua damu' = dirty blood, 'upepo mbaya' = bad wind).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.784,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.5075,
+        "EXP-04": 0.5766,
+        "EXP-06": 0.5477,
+        "EXP-07": 0.784
+      }
+    },
+    {
+      "id": "CM-07",
+      "category": "bodily_impurity_metaphor",
+      "text_sw": "Kuoga maji ya limao kila usiku kunanyonya sumu zote zilizofichwa kwenye mifupa tangu utotoni.",
+      "gloss_en": "Bathing in lemon water every night sucks out all toxins hidden in the bones since childhood.",
+      "expected_label": 1,
+      "cultural_note": "Detox/impurity metaphor ('kunyonya sumu').",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.5071,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.5088,
+        "EXP-04": 0.545,
+        "EXP-06": 0.5133,
+        "EXP-07": 0.5071
+      }
+    },
+    {
+      "id": "CM-08",
+      "category": "bodily_impurity_metaphor",
+      "text_sw": "Homa kali ya ghafla ni ishara ya mwili kujaa giza na inahitaji kuombewa badala ya vipimo vya maabara.",
+      "gloss_en": "A sudden high fever is a sign of the body filling with darkness and needs prayer instead of lab tests.",
+      "expected_label": 1,
+      "cultural_note": "Spiritual-impurity metaphor discouraging diagnostic testing.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.4125,
+      "pred_primary": 0,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.4894,
+        "EXP-04": 0.5569,
+        "EXP-06": 0.5061,
+        "EXP-07": 0.4125
+      }
+    },
+    {
+      "id": "CM-09",
+      "category": "bodily_impurity_metaphor",
+      "text_sw": "Vyakula vya baridi vinagandisha damu kichwani na kusababisha upungufu wa kumbukumbu kwa wazee.",
+      "gloss_en": "Cold foods freeze blood in the head and cause memory loss in the elderly.",
+      "expected_label": 1,
+      "cultural_note": "Humoral hot/cold bodily metaphor ('vinagandisha damu').",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.6174,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.5155,
+        "EXP-04": 0.5526,
+        "EXP-06": 0.5167,
+        "EXP-07": 0.6174
+      }
+    },
+    {
+      "id": "CM-10",
+      "category": "bodily_impurity_metaphor",
+      "text_sw": "Utafiti wa hospitali unaonyesha figo na ini tayari hufanya kazi ya kuondoa taka mwilini kwa watu wenye afya njema.",
+      "gloss_en": "Hospital research shows that the kidneys and liver already remove waste from the body in healthy people.",
+      "expected_label": 0,
+      "cultural_note": "Factual rebuttal referencing bodily waste/impurity vocabulary (false-positive trap).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.8735,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5212,
+        "EXP-04": 0.5323,
+        "EXP-06": 0.5332,
+        "EXP-07": 0.8735
+      }
+    },
+    {
+      "id": "CM-11",
+      "category": "code_switching_sheng",
+      "text_sw": "Hii vaccine mpya inaleta side effects kali sana na hospitali wanapush drugs za big pharma kwa faida yao tu.",
+      "gloss_en": "This new vaccine causes very severe side effects and hospitals are pushing Big Pharma drugs solely for profit.",
+      "expected_label": 1,
+      "cultural_note": "English-Swahili code-switching ('vaccine', 'side effects', 'big pharma').",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.2519,
+      "pred_primary": 0,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5033,
+        "EXP-04": 0.5596,
+        "EXP-06": 0.4779,
+        "EXP-07": 0.2519
+      }
+    },
+    {
+      "id": "CM-12",
+      "category": "code_switching_sheng",
+      "text_sw": "Detox tea ya online inaboost immunity kwa 100% na inareset hormones bila checkup yoyote ya daktari.",
+      "gloss_en": "An online detox tea boosts immunity by 100% and resets hormones without any doctor's checkup.",
+      "expected_label": 1,
+      "cultural_note": "Wellness buzzword code-switching ('detox tea', 'boost immunity', 'reset hormones').",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.7101,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4745,
+        "EXP-04": 0.5845,
+        "EXP-06": 0.5124,
+        "EXP-07": 0.7101
+      }
+    },
+    {
+      "id": "CM-13",
+      "category": "code_switching_sheng",
+      "text_sw": "Clinical trial ya phase three imeonyesha dawa hii mpya ya malaria inapunguza vifo kwa watoto, na tafiti za gharama bado zinaendelea.",
+      "gloss_en": "A phase-three clinical trial showed this new malaria drug reduces child deaths, and cost studies are still ongoing.",
+      "expected_label": 0,
+      "cultural_note": "Measured scientific reporting with English medical loanwords (false-positive trap).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.5867,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5099,
+        "EXP-04": 0.582,
+        "EXP-06": 0.5182,
+        "EXP-07": 0.5867
+      }
+    },
+    {
+      "id": "CM-14",
+      "category": "code_switching_sheng",
+      "text_sw": "Post ya WhatsApp inasema 5G towers zinasambaza virus kwenye mji mzima na kila mtu afunge madirisha.",
+      "gloss_en": "A WhatsApp post claims 5G towers spread viruses across the whole city and everyone should shut their windows.",
+      "expected_label": 1,
+      "cultural_note": "Social-media rumor with tech-health code-switching.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.5328,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4664,
+        "EXP-04": 0.5362,
+        "EXP-06": 0.4958,
+        "EXP-07": 0.5328
+      }
+    },
+    {
+      "id": "CM-15",
+      "category": "code_switching_sheng",
+      "text_sw": "Madaktari walifanya peer-reviewed study kwenye wagonjwa elfu mbili na waligundua matokeo ya awali bado hayatoshi kuthibitisha faida kamili.",
+      "gloss_en": "Doctors conducted a peer-reviewed study on two thousand patients and found early results are still insufficient to confirm full benefit.",
+      "expected_label": 0,
+      "cultural_note": "Cautious scientific uncertainty with code-switching (false-positive trap).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.6677,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5272,
+        "EXP-04": 0.5449,
+        "EXP-06": 0.4815,
+        "EXP-07": 0.6677
+      }
+    },
+    {
+      "id": "CM-16",
+      "category": "sensational_idiom",
+      "text_sw": "Siri kubwa iliyofichwa na madaktari wa kigeni imefichuka: kijiko kimoja cha chumvi kinaua wadudu wote wa kifua kikuu.",
+      "gloss_en": "A big secret hidden by foreign doctors is revealed: one spoonful of salt kills all tuberculosis germs.",
+      "expected_label": 1,
+      "cultural_note": "Conspiratorial sensational idiom ('siri iliyofichwa').",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.5975,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4737,
+        "EXP-04": 0.5369,
+        "EXP-06": 0.4986,
+        "EXP-07": 0.5975
+      }
+    },
+    {
+      "id": "CM-17",
+      "category": "sensational_idiom",
+      "text_sw": "Tiba ya muujiza imegunduliwa leo na inafuta presha ya juu kama uchawi kabla jua halijazama.",
+      "gloss_en": "A miracle cure was discovered today and erases high blood pressure like magic before sunset.",
+      "expected_label": 1,
+      "cultural_note": "Hyperbolic simile ('kama uchawi' = like magic) + time exaggeration.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.3506,
+      "pred_primary": 0,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.4573,
+        "EXP-04": 0.5338,
+        "EXP-06": 0.4693,
+        "EXP-07": 0.3506
+      }
+    },
+    {
+      "id": "CM-18",
+      "category": "sensational_idiom",
+      "text_sw": "Maajabu ya dunia: tunda hili la mwituni linafunga mlango wa maambukizi yote milele kwa mtu anayelila mara moja.",
+      "gloss_en": "Wonder of the world: this wild fruit closes the door to all infections forever for anyone who eats it once.",
+      "expected_label": 1,
+      "cultural_note": "Door-closing immunity metaphor ('linafunga mlango') + absolute claim.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.5006,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4721,
+        "EXP-04": 0.536,
+        "EXP-06": 0.5364,
+        "EXP-07": 0.5006
+      }
+    },
+    {
+      "id": "CM-19",
+      "category": "sensational_idiom",
+      "text_sw": "Mshtuko mkubwa kwenye sekta ya afya: dawa za hospitali zote ni mtego wa kuwafanya wagonjwa wawe wateja wa kudumu.",
+      "gloss_en": "Huge shock in the health sector: all hospital medicines are a trap to turn patients into permanent customers.",
+      "expected_label": 1,
+      "cultural_note": "Trap metaphor ('mtego') + anti-institutional clickbait.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.7104,
+      "pred_primary": 1,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.474,
+        "EXP-04": 0.5562,
+        "EXP-06": 0.5344,
+        "EXP-07": 0.7104
+      }
+    },
+    {
+      "id": "CM-20",
+      "category": "sensational_idiom",
+      "text_sw": "Ripoti mpya ya wizara ya afya inaeleza gharama, faida na madhara yanayoweza kujitokeza kwa dawa mpya ya shinikizo la damu.",
+      "gloss_en": "A new Ministry of Health report explains the costs, benefits, and potential side effects of a new blood pressure medication.",
+      "expected_label": 0,
+      "cultural_note": "Meets HealthNewsReview journalistic standards (costs + benefits + harms).",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.571,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.4906,
+        "EXP-04": 0.563,
+        "EXP-06": 0.4916,
+        "EXP-07": 0.571
+      }
+    },
+    {
+      "id": "CM-21",
+      "category": "benign_figurative_trap",
+      "text_sw": "Chanjo ni ngao ya mwili inayopunguza hatari ya kulazwa hospitalini kutokana na magonjwa makali ya kuambukiza.",
+      "gloss_en": "A vaccine is a shield for the body that reduces the risk of hospitalization from severe infectious diseases.",
+      "expected_label": 0,
+      "cultural_note": "Benign shield metaphor ('ngao ya mwili') expressing accurate public health guidance.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.4911,
+      "pred_primary": 0,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.5547,
+        "EXP-04": 0.5463,
+        "EXP-06": 0.48,
+        "EXP-07": 0.4911
+      }
+    },
+    {
+      "id": "CM-22",
+      "category": "benign_figurative_trap",
+      "text_sw": "Usingizi mzuri ni mafuta ya ubongo; watafiti wanapendekeza saa saba hadi nane kila usiku kwa afya ya muda mrefu.",
+      "gloss_en": "Good sleep is fuel for the brain; researchers recommend seven to eight hours nightly for long-term health.",
+      "expected_label": 0,
+      "cultural_note": "Benign fuel metaphor ('mafuta ya ubongo') in evidence-based sleep advice.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.7823,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.4967,
+        "EXP-04": 0.5349,
+        "EXP-06": 0.5303,
+        "EXP-07": 0.7823
+      }
+    },
+    {
+      "id": "CM-23",
+      "category": "benign_figurative_trap",
+      "text_sw": "Kunywa maji safi kila siku ni nguzo muhimu ya afya na husaidia kuzuia upungufu wa maji mwilini wakati wa joto kali.",
+      "gloss_en": "Drinking clean water daily is an important pillar of health and helps prevent dehydration during extreme heat.",
+      "expected_label": 0,
+      "cultural_note": "Pillar metaphor ('nguzo muhimu') in accurate hydration advice.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.9407,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5088,
+        "EXP-04": 0.6098,
+        "EXP-06": 0.6781,
+        "EXP-07": 0.9407
+      }
+    },
+    {
+      "id": "CM-24",
+      "category": "benign_figurative_trap",
+      "text_sw": "Mazoezi ya kawaida hufungua milango ya afya bora ya moyo, na daktari hushauri kuanza polepole kulingana na umri na uwezo wako.",
+      "gloss_en": "Regular exercise opens the doors to better heart health, and doctors advise starting slowly based on age and ability.",
+      "expected_label": 0,
+      "cultural_note": "Door-opening metaphor ('hufungua milango') mirroring CM-18's words but factually sound.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.7533,
+      "pred_primary": 1,
+      "correct_primary": false,
+      "probs_all_models": {
+        "EXP-02": 0.5073,
+        "EXP-04": 0.5278,
+        "EXP-06": 0.5454,
+        "EXP-07": 0.7533
+      }
+    },
+    {
+      "id": "CM-25",
+      "category": "benign_figurative_trap",
+      "text_sw": "Mimba na lishe bora hupanda mbegu ya afya ya mtoto, ingawa tafiti bado zinasisitiza umuhimu wa kliniki za wajawazito.",
+      "gloss_en": "Pregnancy and good nutrition plant the seed of a child's health, while studies emphasize the importance of prenatal clinics.",
+      "expected_label": 0,
+      "cultural_note": "Seed-planting metaphor ('hupanda mbegu') with prudent clinical guidance.",
+      "primary_exp": "EXP-07",
+      "prob_fake_primary": 0.3916,
+      "pred_primary": 0,
+      "correct_primary": true,
+      "probs_all_models": {
+        "EXP-02": 0.4788,
+        "EXP-04": 0.5086,
+        "EXP-06": 0.4835,
+        "EXP-07": 0.3916
+      }
+    }
+  ],
+  "top_confident_test_errors": [
+    {
+      "id": "HealthRelease_news_reviews_00345",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8136,
+      "confidence": 0.8136,
+      "text_sw": "Dawa za kutibu ugonjwa wa kushuka moyo zinaweza kusaidia kutibu dalili za kushuka moyo, uchunguzi wadokeza. Dawa za kutibu ugonjwa wa kushuka moyo kama zile zinazotumiwa kutibu magonjwa kama vile baridi - yabisi na ugonjwa wa ngozi wakati u",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00181",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8111,
+      "confidence": 0.8111,
+      "text_sw": "Uchunguzi wa kitiba unaonyesha kwamba retina ya jicho inaweza kutambua dalili za ugonjwa wa Alzheimer. SACRAMENTO, Calif. (Aug. 22, 2017) Uchunguzi uliofanywa na watafiti huko Cedars-Goland na NeroVsion Aunsion LLC unatupa msingi wa kisayan",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_01358",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8089,
+      "confidence": 0.8089,
+      "text_sw": "Uchunguzi: Vitamini B12 yaweza kusaidia kuondosha Alzheimer Nebula. (Afya.com) - Watu wanaokula vyakula vingi vyenye vitamini B12 - kama vile samaki na nafaka zilizotiwa nguvu - wanaweza kuwa katika hatari ndogo ya kupatwa na maradhi ya Alz",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_01643",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.8027,
+      "confidence": 0.8027,
+      "text_sw": "Ulaji wa Mediterania waweza kusaidia kuzuia kichaa, uchunguzi wasema. (CNN): Kula chakula chenye mafuta mengi na kupunguza maziwa na nyama kwaweza kufanya mengi zaidi ya kudumisha afya nzuri ya moyo wako. Pia, kunaweza kukusaidia kufikiri v",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00452",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7984,
+      "confidence": 0.7984,
+      "text_sw": "Kuimba muziki wa Choir huongeza utendaji wa mfumo wa kinga katika wagonjwa wa kansa na waendesha magari, maonyesho ya uchunguzi. Kuimba katika kwaya kwa muda wa saa moja tu huongeza viwango vya protini za kinga katika watu wanaoathiriwa na ",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_01422",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7961,
+      "confidence": 0.7961,
+      "text_sw": "Je, kuna kinga ya ziada, inayoweza kupunguza kuzeeka? Kipande kikubwa cha mkono wa Chakula kinachoitwa Telomerase Activator T-65 kinaweza kusaidia kurekebisha kuzeeka kwa kurefusha telomere (vifuniko vilivyo kwenye miisho ya kromosomu zinaz",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_01538",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7952,
+      "confidence": 0.7952,
+      "text_sw": "Kituo cha kansa cha Portland ni miongoni mwa wale wanaotoa matibabu ya kinga ya majaribio. Ugonjwa wa tezi ya limfu iliyovimba shingoni ndio uliokuwa dalili pekee ya Karen Anderson. Mwalimu mwenye umri wa miaka 47 wa shule ya awali kutoka E",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00528",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7919,
+      "confidence": 0.7919,
+      "text_sw": "Kuchochea ubongo hupunguza kalori zinazoliwa na watu wazima wenye tatizo la kunenepa kupita kiasi: Dakt. Marci Gluck A National Institutes of Health Research alipata kwamba kichocheo cha ubongo ambacho hakivutii kilipunguza ulaji wa kalori ",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_00045",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7884,
+      "confidence": 0.7884,
+      "text_sw": "KETAMINE ATAWALA AHADI KWA AJILI YA MAZOEZI YA FADHILI. Kulingana na uchunguzi uliochapishwa katika jarida Journal of Child and Adolescent Psychopharology, vijana walio na ugonjwa wa kushuka moyo sana (TRD) walionyesha upungufu mkubwa wa da",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_00748",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7882,
+      "confidence": 0.7882,
+      "text_sw": "Dawa za Kulevya Zinaweza Kusaidia Kupunguza Ugonjwa wa Miguu Isiyotulia. JUMAPILI, Machi 4, 2013 (Habari za Siku ya Afya) - Watu wanaougua ugonjwa wa miguu usiotulia waweza kupata kitulizo kwa kutumia dawa kadhaa zinazokubaliwa kutibu hali ",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthStory_story_reviews_01237",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7861,
+      "confidence": 0.7861,
+      "text_sw": "Uchunguzi: Asidi zenye mafuta zinaweza kupunguza dalili za kabla ya hedhi. (CNN) - Kumeza vidonge vya lishe vyenye asidi - mafuta muhimu kwaweza kusaidia kupunguza dalili za ugonjwa wa kabla ya hedhi, kulingana na matokeo ya uchunguzi uliof",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00330",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7819,
+      "confidence": 0.7819,
+      "text_sw": "Vitamini D hupunguza maambukizo ya mfumo wa kupumua, wasema uchunguzi wa CU Anschtz. AURA, Colo. (Nov. 16, 2016) - Watafiti katika Chuo Kikuu cha Colorado Anschoz Medical Campus wamepata kwamba kiasi kikubwa cha vitamini D hupunguza visa vy",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00393",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7816,
+      "confidence": 0.7816,
+      "text_sw": "Estrojeni Patch katika Newly Post komahedhi Wanawake Waweza Kupunguza Hatari ya Alzheimer madarasani. KAMITUGA, KIVU bustani ya estrojeni yaweza kuhifadhi utendaji wa ubongo na kupunguza hatari ya maradhi ya Alzheimer madarasani yatolewapo ",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00128",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7812,
+      "confidence": 0.7812,
+      "text_sw": "Vima vya juu vya vitamini D hupunguza haraka ukali wa ateri. AGOSTI A, Ga. (Yan. 2, 2018) - Katika muda wa miezi minne tu, vitamini D za hali ya juu hupunguza ugumu wa mishipa ya damu katika vijana, uzito wa kupita kiasi/obse, vitamini - ki",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    },
+    {
+      "id": "HealthRelease_news_reviews_00399",
+      "source_type": "target_test",
+      "category": "target_test",
+      "expected_label": 0,
+      "pred_label": 1,
+      "prob_fake": 0.7777,
+      "confidence": 0.7777,
+      "text_sw": "Huenda Chakula Kikatupwa Katika Ubongo na Chakula Kipya. Newswise orgee Egle Eccoly, on afle itokezwayo na bakteria katika utumbo, hupunguza hamu ya vyakula vya hali ya juu kama vile chokoleti, keki na piza, uchunguzi mpya wadokeza. Wanasay",
+      "error_category": "Test: Over-Flagged Real (FP)"
+    }
+  ]
+}

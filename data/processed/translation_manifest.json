@@ -1,0 +1,59 @@
+{
+  "translation_model": "Helsinki-NLP/opus-mt-en-sw",
+  "model_commit_sha": "28780399d37e1161afc94577a717d7fcfa54fecc",
+  "target_language": "Swahili (sw)",
+  "decoding": "deterministic greedy/beam (do_sample=False, num_beams=2)",
+  "device": "cuda",
+  "peak_vram_mb": 503.67,
+  "total_duration_sec": 721.92,
+  "splits": {
+    "target_unlabeled": {
+      "count": 670,
+      "empty_sw": 0,
+      "avg_words_sw": 146.9,
+      "duration_sec": 499.03,
+      "cached": false
+    },
+    "target_val": {
+      "count": 112,
+      "empty_sw": 0,
+      "avg_words_sw": 144.8,
+      "duration_sec": 41.11,
+      "cached": false
+    },
+    "target_test": {
+      "count": 336,
+      "empty_sw": 0,
+      "avg_words_sw": 147.7,
+      "duration_sec": 126.97,
+      "cached": false
+    },
+    "alignment_parallel": {
+      "count": 150,
+      "empty_sw": 0,
+      "avg_words_sw": 145.8,
+      "duration_sec": 54.52,
+      "cached": false
+    }
+  },
+  "sample_translations": [
+    {
+      "split": "target_test",
+      "news_id": "HealthStory_story_reviews_00820",
+      "en_preview": "Is a 3-D Mammogram Better at Avoiding False Positives?. A new, detailed mammography exam catches more cancers while causing fewer false alarms, according to the company that sells it. The downside, some physicians say, i",
+      "sw_preview": "Je, eksirei ya 3-DMammram Ina Faida ya Kuepuka Kuzingatia Faida Zisizo za Kweli? Uchunguzi mpya wa eksirei ya matiti yenye mambo mengi hunasa kansa nyingi zaidi na kusababisha maonyo machache yasiyo ya kweli, kulingana n"
+    },
+    {
+      "split": "target_test",
+      "news_id": "HealthStory_story_reviews_00220",
+      "en_preview": "It's Snakes to the Rescue for Heart Patients. THURSDAY, June 8, 2017 (HealthDay News) -- Scary pit vipers may need an image upgrade: Their venom might end up helping human heart patients, research suggests. Taiwanese sci",
+      "sw_preview": "Nyoka Waokoa Wagonjwa wa Moyo. JUMAPILI, Juni 8, 2017 (Habari za Siku ya Afya) - Vifarao vyenye rangi nyingi huenda vikahitaji ongezeko la taswira: Sumu yao yaweza hatimaye kusaidia wagonjwa wa moyo, utafiti wadokeza. Wa"
+    },
+    {
+      "split": "target_test",
+      "news_id": "HealthStory_story_reviews_00154",
+      "en_preview": "FDA approves better vaccine against painful shingles virus",
+      "sw_preview": "FDA hukubali chanjo bora zaidi dhidi ya virusi vya malengelenge yenye maumivu"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+data/raw/
+data/processed/
+checkpoints/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+wandb/
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg

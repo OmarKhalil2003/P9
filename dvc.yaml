@@ -1,0 +1,47 @@
+stages:
+  prepare_data:
+    cmd: python scripts/01_prepare_data.py --device auto
+    deps:
+      - src/cross_lingual_health/data/fakehealth_loader.py
+      - src/cross_lingual_health/data/translator.py
+      - scripts/01_prepare_data.py
+    outs:
+      - data/processed/dataset_manifest.json
+      - data/processed/translation_manifest.json
+
+  alignment_and_baselines:
+    cmd: python scripts/02_run_alignment_and_baselines.py --device auto
+    deps:
+      - data/processed/dataset_manifest.json
+      - data/processed/translation_manifest.json
+      - src/cross_lingual_health/embeddings/alignment.py
+      - src/cross_lingual_health/models/classifier.py
+      - src/cross_lingual_health/training/trainer.py
+      - scripts/02_run_alignment_and_baselines.py
+    outs:
+      - experiments/alignment_tsne_labse.json
+      - experiments/baseline_results.json
+
+  pseudo_and_debiasing:
+    cmd: python scripts/03_run_pseudo_and_debiasing.py --device auto
+    deps:
+      - experiments/baseline_results.json
+      - src/cross_lingual_health/models/grl.py
+      - src/cross_lingual_health/training/trainer.py
+      - scripts/03_run_pseudo_and_debiasing.py
+    outs:
+      - experiments/pseudo_debias_results.json
+      - experiments/summary_table.csv
+
+  error_analysis_and_figures:
+    cmd: python scripts/04_run_error_analysis_and_figures.py --device auto
+    deps:
+      - experiments/summary_table.csv
+      - data/cultural_metaphors_sw.json
+      - scripts/04_run_error_analysis_and_figures.py
+    outs:
+      - experiments/metaphor_error_analysis.json
+      - experiments/error_taxonomy.csv
+      - paper/figures/fig1_pipeline.png
+      - paper/figures/fig2_alignment_tsne.png
+      - paper/figures/fig3_error_taxonomy.png

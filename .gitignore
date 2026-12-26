@@ -1,0 +1,33 @@
+# Data & Ethics: NEVER commit raw FakeHealth or translated article text
+data/raw/
+data/processed/*.csv
+data/processed/*.jsonl
+data/processed/*.parquet
+experiments/stage3_checkpoint.json
+
+# Checkpoints & binaries
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Logs / W&B / DVC cache
+wandb/
+.dvc/cache/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+services:
+  demo:
+    build: .
+    container_name: cross-lingual-health-demo
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./checkpoints:/app/checkpoints:ro
+      - ./experiments:/app/experiments:ro
+      - ./paper/figures:/app/paper/figures:ro
+    environment:
+      - DEVICE=cpu
+      - PYTHONPATH=/app/src
+    restart: unless-stopped

@@ -1,0 +1,93 @@
+{
+  "EXP-06_vs_EXP-04_paired_ttest_macro_f1": {
+    "n_pairs": 5,
+    "mean_diff": -0.0242,
+    "std_diff": 0.046,
+    "t_stat": -1.1777,
+    "p_value": 0.304219,
+    "ci95_low": -0.0813,
+    "ci95_high": 0.0329,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-04_paired_ttest_macro_f1": {
+    "n_pairs": 5,
+    "mean_diff": -0.0189,
+    "std_diff": 0.0549,
+    "t_stat": -0.77,
+    "p_value": 0.484236,
+    "ci95_low": -0.0871,
+    "ci95_high": 0.0493,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-06_paired_ttest_macro_f1": {
+    "n_pairs": 5,
+    "mean_diff": 0.0053,
+    "std_diff": 0.057,
+    "t_stat": 0.2078,
+    "p_value": 0.845514,
+    "ci95_low": -0.0655,
+    "ci95_high": 0.0761,
+    "significant_p05": false
+  },
+  "EXP-06_vs_EXP-04_paired_ttest_fake_f1": {
+    "n_pairs": 5,
+    "mean_diff": 0.0033,
+    "std_diff": 0.013,
+    "t_stat": 0.5677,
+    "p_value": 0.600611,
+    "ci95_low": -0.0128,
+    "ci95_high": 0.0194,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-04_paired_ttest_fake_f1": {
+    "n_pairs": 5,
+    "mean_diff": 0.0064,
+    "std_diff": 0.0076,
+    "t_stat": 1.8841,
+    "p_value": 0.132646,
+    "ci95_low": -0.003,
+    "ci95_high": 0.0159,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-06_paired_ttest_fake_f1": {
+    "n_pairs": 5,
+    "mean_diff": 0.0031,
+    "std_diff": 0.011,
+    "t_stat": 0.632,
+    "p_value": 0.561679,
+    "ci95_low": -0.0106,
+    "ci95_high": 0.0168,
+    "significant_p05": false
+  },
+  "EXP-06_vs_EXP-04_mcnemar": {
+    "b_new_only_correct": 7,
+    "c_base_only_correct": 17,
+    "chi2": 3.375,
+    "p_value": 0.063915,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-04_mcnemar": {
+    "b_new_only_correct": 7,
+    "c_base_only_correct": 14,
+    "chi2": 1.7143,
+    "p_value": 0.189247,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-06_mcnemar": {
+    "b_new_only_correct": 12,
+    "c_base_only_correct": 9,
+    "chi2": 0.1905,
+    "p_value": 0.663624,
+    "significant_p05": false
+  },
+  "EXP-07_vs_EXP-02_paired_ttest_macro_f1": {
+    "n_pairs": 5,
+    "mean_diff": 0.0243,
+    "std_diff": 0.1039,
+    "t_stat": 0.5227,
+    "p_value": 0.628823,
+    "ci95_low": -0.1047,
+    "ci95_high": 0.1533,
+    "significant_p05": false
+  }
+}

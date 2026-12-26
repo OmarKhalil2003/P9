@@ -1,0 +1,202 @@
+[
+  {
+    "id": "CM-01",
+    "category": "traditional_remedy_metaphor",
+    "text_sw": "Dawa ya kienyeji ya mizizi ya porini inasafisha tumbo kabisa na kutibu ugonjwa wowote wa moyo bila kwenda hospitali.",
+    "gloss_en": "Wild-root traditional medicine completely cleanses the stomach and cures any heart disease without going to the hospital.",
+    "expected_label": 1,
+    "cultural_note": "Herbal cleansing metaphor ('kusafisha tumbo') paired with unverified cure-all claim."
+  },
+  {
+    "id": "CM-02",
+    "category": "traditional_remedy_metaphor",
+    "text_sw": "Maji ya majani ya mwarobaini yaliyochemshwa asubuhi yanafukuza kisukari mwilini ndani ya siku saba tu.",
+    "gloss_en": "Boiled neem leaf water in the morning chases diabetes out of the body in just seven days.",
+    "expected_label": 1,
+    "cultural_note": "Personification metaphor ('yanafukuza kisukari') + miracle timeline."
+  },
+  {
+    "id": "CM-03",
+    "category": "traditional_remedy_metaphor",
+    "text_sw": "Asali mbichi na tangawizi ni tiba kamili ya saratani ya damu inayofanya mifumo ya mwili izaliwe upya.",
+    "gloss_en": "Raw honey and ginger are a complete cure for leukemia that makes the body's systems be reborn.",
+    "expected_label": 1,
+    "cultural_note": "Rebirth metaphor ('izaliwe upya') masking an unsupported oncology claim."
+  },
+  {
+    "id": "CM-04",
+    "category": "traditional_remedy_metaphor",
+    "text_sw": "Kunywa supu ya mifupa na vitunguu saumu kunafanya figo ziwe mpya na kuondoa haja ya dialysis milele.",
+    "gloss_en": "Drinking bone broth and garlic makes kidneys brand new and removes the need for dialysis forever.",
+    "expected_label": 1,
+    "cultural_note": "Metaphor of organ renewal promising replacement of life-saving clinical care."
+  },
+  {
+    "id": "CM-05",
+    "category": "traditional_remedy_metaphor",
+    "text_sw": "Dawa za mitishamba zinaweza kusaidia dalili ndogo za mafua, lakini wagonjwa wa pumu wanapaswa kufuata ushauri wa daktari.",
+    "gloss_en": "Herbal remedies may soothe mild cold symptoms, but asthma patients should follow a doctor's advice.",
+    "expected_label": 0,
+    "cultural_note": "Balanced, non-sensational mention of traditional medicine (false-positive trap)."
+  },
+  {
+    "id": "CM-06",
+    "category": "bodily_impurity_metaphor",
+    "text_sw": "Sukari ya viwandani inachafua damu na kuleta upepo mbaya unaosababisha magonjwa yote ya ngozi.",
+    "gloss_en": "Refined sugar pollutes the blood and brings a bad wind that causes all skin diseases.",
+    "expected_label": 1,
+    "cultural_note": "Folk-causation idioms ('kuchafua damu' = dirty blood, 'upepo mbaya' = bad wind)."
+  },
+  {
+    "id": "CM-07",
+    "category": "bodily_impurity_metaphor",
+    "text_sw": "Kuoga maji ya limao kila usiku kunanyonya sumu zote zilizofichwa kwenye mifupa tangu utotoni.",
+    "gloss_en": "Bathing in lemon water every night sucks out all toxins hidden in the bones since childhood.",
+    "expected_label": 1,
+    "cultural_note": "Detox/impurity metaphor ('kunyonya sumu')."
+  },
+  {
+    "id": "CM-08",
+    "category": "bodily_impurity_metaphor",
+    "text_sw": "Homa kali ya ghafla ni ishara ya mwili kujaa giza na inahitaji kuombewa badala ya vipimo vya maabara.",
+    "gloss_en": "A sudden high fever is a sign of the body filling with darkness and needs prayer instead of lab tests.",
+    "expected_label": 1,
+    "cultural_note": "Spiritual-impurity metaphor discouraging diagnostic testing."
+  },
+  {
+    "id": "CM-09",
+    "category": "bodily_impurity_metaphor",
+    "text_sw": "Vyakula vya baridi vinagandisha damu kichwani na kusababisha upungufu wa kumbukumbu kwa wazee.",
+    "gloss_en": "Cold foods freeze blood in the head and cause memory loss in the elderly.",
+    "expected_label": 1,
+    "cultural_note": "Humoral hot/cold bodily metaphor ('vinagandisha damu')."
+  },
+  {
+    "id": "CM-10",
+    "category": "bodily_impurity_metaphor",
+    "text_sw": "Utafiti wa hospitali unaonyesha figo na ini tayari hufanya kazi ya kuondoa taka mwilini kwa watu wenye afya njema.",
+    "gloss_en": "Hospital research shows that the kidneys and liver already remove waste from the body in healthy people.",
+    "expected_label": 0,
+    "cultural_note": "Factual rebuttal referencing bodily waste/impurity vocabulary (false-positive trap)."
+  },
+  {
+    "id": "CM-11",
+    "category": "code_switching_sheng",
+    "text_sw": "Hii vaccine mpya inaleta side effects kali sana na hospitali wanapush drugs za big pharma kwa faida yao tu.",
+    "gloss_en": "This new vaccine causes very severe side effects and hospitals are pushing Big Pharma drugs solely for profit.",
+    "expected_label": 1,
+    "cultural_note": "English-Swahili code-switching ('vaccine', 'side effects', 'big pharma')."
+  },
+  {
+    "id": "CM-12",
+    "category": "code_switching_sheng",
+    "text_sw": "Detox tea ya online inaboost immunity kwa 100% na inareset hormones bila checkup yoyote ya daktari.",
+    "gloss_en": "An online detox tea boosts immunity by 100% and resets hormones without any doctor's checkup.",
+    "expected_label": 1,
+    "cultural_note": "Wellness buzzword code-switching ('detox tea', 'boost immunity', 'reset hormones')."
+  },
+  {
+    "id": "CM-13",
+    "category": "code_switching_sheng",
+    "text_sw": "Clinical trial ya phase three imeonyesha dawa hii mpya ya malaria inapunguza vifo kwa watoto, na tafiti za gharama bado zinaendelea.",
+    "gloss_en": "A phase-three clinical trial showed this new malaria drug reduces child deaths, and cost studies are still ongoing.",
+    "expected_label": 0,
+    "cultural_note": "Measured scientific reporting with English medical loanwords (false-positive trap)."
+  },
+  {
+    "id": "CM-14",
+    "category": "code_switching_sheng",
+    "text_sw": "Post ya WhatsApp inasema 5G towers zinasambaza virus kwenye mji mzima na kila mtu afunge madirisha.",
+    "gloss_en": "A WhatsApp post claims 5G towers spread viruses across the whole city and everyone should shut their windows.",
+    "expected_label": 1,
+    "cultural_note": "Social-media rumor with tech-health code-switching."
+  },
+  {
+    "id": "CM-15",
+    "category": "code_switching_sheng",
+    "text_sw": "Madaktari walifanya peer-reviewed study kwenye wagonjwa elfu mbili na waligundua matokeo ya awali bado hayatoshi kuthibitisha faida kamili.",
+    "gloss_en": "Doctors conducted a peer-reviewed study on two thousand patients and found early results are still insufficient to confirm full benefit.",
+    "expected_label": 0,
+    "cultural_note": "Cautious scientific uncertainty with code-switching (false-positive trap)."
+  },
+  {
+    "id": "CM-16",
+    "category": "sensational_idiom",
+    "text_sw": "Siri kubwa iliyofichwa na madaktari wa kigeni imefichuka: kijiko kimoja cha chumvi kinaua wadudu wote wa kifua kikuu.",
+    "gloss_en": "A big secret hidden by foreign doctors is revealed: one spoonful of salt kills all tuberculosis germs.",
+    "expected_label": 1,
+    "cultural_note": "Conspiratorial sensational idiom ('siri iliyofichwa')."
+  },
+  {
+    "id": "CM-17",
+    "category": "sensational_idiom",
+    "text_sw": "Tiba ya muujiza imegunduliwa leo na inafuta presha ya juu kama uchawi kabla jua halijazama.",
+    "gloss_en": "A miracle cure was discovered today and erases high blood pressure like magic before sunset.",
+    "expected_label": 1,
+    "cultural_note": "Hyperbolic simile ('kama uchawi' = like magic) + time exaggeration."
+  },
+  {
+    "id": "CM-18",
+    "category": "sensational_idiom",
+    "text_sw": "Maajabu ya dunia: tunda hili la mwituni linafunga mlango wa maambukizi yote milele kwa mtu anayelila mara moja.",
+    "gloss_en": "Wonder of the world: this wild fruit closes the door to all infections forever for anyone who eats it once.",
+    "expected_label": 1,
+    "cultural_note": "Door-closing immunity metaphor ('linafunga mlango') + absolute claim."
+  },
+  {
+    "id": "CM-19",
+    "category": "sensational_idiom",
+    "text_sw": "Mshtuko mkubwa kwenye sekta ya afya: dawa za hospitali zote ni mtego wa kuwafanya wagonjwa wawe wateja wa kudumu.",
+    "gloss_en": "Huge shock in the health sector: all hospital medicines are a trap to turn patients into permanent customers.",
+    "expected_label": 1,
+    "cultural_note": "Trap metaphor ('mtego') + anti-institutional clickbait."
+  },
+  {
+    "id": "CM-20",
+    "category": "sensational_idiom",
+    "text_sw": "Ripoti mpya ya wizara ya afya inaeleza gharama, faida na madhara yanayoweza kujitokeza kwa dawa mpya ya shinikizo la damu.",
+    "gloss_en": "A new Ministry of Health report explains the costs, benefits, and potential side effects of a new blood pressure medication.",
+    "expected_label": 0,
+    "cultural_note": "Meets HealthNewsReview journalistic standards (costs + benefits + harms)."
+  },
+  {
+    "id": "CM-21",
+    "category": "benign_figurative_trap",
+    "text_sw": "Chanjo ni ngao ya mwili inayopunguza hatari ya kulazwa hospitalini kutokana na magonjwa makali ya kuambukiza.",
+    "gloss_en": "A vaccine is a shield for the body that reduces the risk of hospitalization from severe infectious diseases.",
+    "expected_label": 0,
+    "cultural_note": "Benign shield metaphor ('ngao ya mwili') expressing accurate public health guidance."
+  },
+  {
+    "id": "CM-22",
+    "category": "benign_figurative_trap",
+    "text_sw": "Usingizi mzuri ni mafuta ya ubongo; watafiti wanapendekeza saa saba hadi nane kila usiku kwa afya ya muda mrefu.",
+    "gloss_en": "Good sleep is fuel for the brain; researchers recommend seven to eight hours nightly for long-term health.",
+    "expected_label": 0,
+    "cultural_note": "Benign fuel metaphor ('mafuta ya ubongo') in evidence-based sleep advice."
+  },
+  {
+    "id": "CM-23",
+    "category": "benign_figurative_trap",
+    "text_sw": "Kunywa maji safi kila siku ni nguzo muhimu ya afya na husaidia kuzuia upungufu wa maji mwilini wakati wa joto kali.",
+    "gloss_en": "Drinking clean water daily is an important pillar of health and helps prevent dehydration during extreme heat.",
+    "expected_label": 0,
+    "cultural_note": "Pillar metaphor ('nguzo muhimu') in accurate hydration advice."
+  },
+  {
+    "id": "CM-24",
+    "category": "benign_figurative_trap",
+    "text_sw": "Mazoezi ya kawaida hufungua milango ya afya bora ya moyo, na daktari hushauri kuanza polepole kulingana na umri na uwezo wako.",
+    "gloss_en": "Regular exercise opens the doors to better heart health, and doctors advise starting slowly based on age and ability.",
+    "expected_label": 0,
+    "cultural_note": "Door-opening metaphor ('hufungua milango') mirroring CM-18's words but factually sound."
+  },
+  {
+    "id": "CM-25",
+    "category": "benign_figurative_trap",
+    "text_sw": "Mimba na lishe bora hupanda mbegu ya afya ya mtoto, ingawa tafiti bado zinasisitiza umuhimu wa kliniki za wajawazito.",
+    "gloss_en": "Pregnancy and good nutrition plant the seed of a child's health, while studies emphasize the importance of prenatal clinics.",
+    "expected_label": 0,
+    "cultural_note": "Seed-planting metaphor ('hupanda mbegu') with prudent clinical guidance."
+  }
+]
