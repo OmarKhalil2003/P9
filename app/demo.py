@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from cross_lingual_health.models.classifier import (
+    CrossLingualMisinfoClassifier,
     _InferenceWrapper,
     load_cpu_int8_bundle,
     mean_pool,
@@ -27,6 +28,7 @@ st.set_page_config(
 )
 
 EXPORT_DIR = ROOT / "checkpoints" / "best_cpu_int8"
+ADAPTER_DIR = ROOT / "trained_adapter" / "EXP-06_seed202"
 EXPERIMENTS_DIR = ROOT / "experiments"
 FIGURES_DIR = ROOT / "paper" / "figures"
 METAPHORS_PATH = ROOT / "data" / "cultural_metaphors_sw.json"
@@ -37,26 +39,46 @@ def get_model(precision: str = "fp32"):
     from transformers import AutoConfig, AutoModel, AutoTokenizer
 
     meta_path = EXPORT_DIR / "export_meta.json"
-    if not meta_path.exists():
-        return None, None, None
-    with meta_path.open("r", encoding="utf-8") as f:
-        meta = json.load(f)
-    if precision == "int8" and (EXPORT_DIR / "model_int8.pt").exists():
-        return load_cpu_int8_bundle(EXPORT_DIR)
-    # Default: CPU FP32 merged checkpoint (0 MB GPU VRAM, full accuracy preserved)
-    fp32_path = EXPORT_DIR / "model_fp32.pt"
-    if not fp32_path.exists():
-        return None, None, None
-    tok = AutoTokenizer.from_pretrained(EXPORT_DIR / "tokenizer")
-    local_base = ROOT / "checkpoints" / "hf_models" / "xlmr"
-    base_id = str(local_base) if (local_base / "config.json").exists() else meta["backbone_name"]
-    hf_cfg = AutoConfig.from_pretrained(base_id)
-    enc = AutoModel.from_config(hf_cfg)
-    head = torch.nn.Linear(hf_cfg.hidden_size, 2)
-    mod = _InferenceWrapper(encoder=enc, misinfo_head=head)
-    mod.load_state_dict(torch.load(fp32_path, map_location="cpu", weights_only=True))
-    mod.eval()
-    return mod, tok, meta
+    if meta_path.exists():
+        with meta_path.open("r", encoding="utf-8") as f:
+            meta = json.load(f)
+        if precision == "int8" and (EXPORT_DIR / "model_int8.pt").exists():
+            mod, tok, m = load_cpu_int8_bundle(EXPORT_DIR)
+            m["mode_label"] = "Dynamic INT8"
+            m["size_mb_display"] = float(m.get("int8_size_mb", 0))
+            return mod, tok, m
+        fp32_path = EXPORT_DIR / "model_fp32.pt"
+        if fp32_path.exists():
+            tok = AutoTokenizer.from_pretrained(EXPORT_DIR / "tokenizer")
+            local_base = ROOT / "checkpoints" / "hf_models" / "xlmr"
+            base_id = str(local_base) if (local_base / "config.json").exists() else meta["backbone_name"]
+            hf_cfg = AutoConfig.from_pretrained(base_id)
+            enc = AutoModel.from_config(hf_cfg)
+            head = torch.nn.Linear(hf_cfg.hidden_size, 2)
+            mod = _InferenceWrapper(encoder=enc, misinfo_head=head)
+            mod.load_state_dict(torch.load(fp32_path, map_location="cpu", weights_only=True))
+            mod.eval()
+            meta["mode_label"] = "Merged FP32"
+            meta["size_mb_display"] = float(meta.get("fp32_size_mb", 0))
+            return mod, tok, meta
+
+    # Instant clone-and-run fallback: load bundled 1.17 MB LoRA adapter + xlm-roberta-base on CPU
+    if (ADAPTER_DIR / "heads.pt").exists() and (ADAPTER_DIR / "lora_adapter").exists():
+        mod = CrossLingualMisinfoClassifier.load_light_checkpoint(
+            ADAPTER_DIR, device=torch.device("cpu")
+        )
+        mod.eval()
+        tok = AutoTokenizer.from_pretrained(mod.config.backbone_name)
+        meta = {
+            "source_exp_id": "EXP-06_seed202",
+            "backbone_name": mod.config.backbone_id,
+            "max_length": mod.config.max_length,
+            "mode_label": "LoRA Adapter (1.17 MB)",
+            "size_mb_display": 1.17,
+        }
+        return mod, tok, meta
+
+    return None, None, None
 
 
 def predict_cpu(model, tokenizer, text: str, max_length: int = 192):
@@ -68,7 +90,8 @@ def predict_cpu(model, tokenizer, text: str, max_length: int = 192):
             max_length=max_length,
             return_tensors="pt",
         )
-        logits = model(enc["input_ids"], enc["attention_mask"])
+        out = model(enc["input_ids"], enc["attention_mask"])
+        logits = out["logits"] if isinstance(out, dict) else out
         probs = torch.softmax(logits, dim=-1)[0].numpy()
     latency_ms = (time.perf_counter() - t0) * 1000.0
     return float(probs[0]), float(probs[1]), latency_ms
@@ -81,20 +104,26 @@ st.caption(
     "**Runs 100% on CPU (0 MB GPU VRAM)**"
 )
 
-precision_choice = st.sidebar.radio(
-    "CPU Runtime Precision",
-    options=["fp32", "int8"],
-    format_func=lambda x: "FP32 Merged (Recommended — Full F1)" if x == "fp32" else "Dynamic INT8 (1.5× faster, degraded F1)",
-    index=0,
-)
+has_merged = (EXPORT_DIR / "export_meta.json").exists()
+if has_merged:
+    precision_choice = st.sidebar.radio(
+        "CPU Runtime Precision",
+        options=["fp32", "int8"],
+        format_func=lambda x: "FP32 Merged (Recommended — Full F1)" if x == "fp32" else "Dynamic INT8 (1.5× faster, degraded F1)",
+        index=0,
+    )
+else:
+    precision_choice = "fp32"
+    st.sidebar.info("Running instant-clone mode using the bundled **1.17 MB LoRA adapter** (`EXP-06_seed202`) on CPU.")
+
 model, tokenizer, meta = get_model(precision_choice)
 if meta is not None:
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Runtime Device", "CPU (0 MB VRAM)")
     c2.metric("Source Checkpoint", meta.get("source_exp_id", "N/A"))
-    size_mb = meta.get("fp32_size_mb", 0) if precision_choice == "fp32" else meta.get("int8_size_mb", 0)
-    c3.metric(f"{precision_choice.upper()} Size", f"{size_mb:.1f} MB")
-    c4.metric("Precision Mode", precision_choice.upper())
+    size_mb = meta.get("size_mb_display", 0)
+    c3.metric("Model File Size", f"{size_mb:.2f} MB" if size_mb < 10 else f"{size_mb:.1f} MB")
+    c4.metric("Loaded Mode", meta.get("mode_label", precision_choice.upper()))
 
 tab_live, tab_results, tab_align, tab_errors = st.tabs(
     ["🔍 Live Claim Checker", "📊 Experiment Results", "🧭 EN–SW Alignment", "🧪 Cultural Metaphors"]

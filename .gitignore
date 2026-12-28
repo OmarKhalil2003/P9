@@ -13,6 +13,10 @@ checkpoints/
 *.safetensors
 *.onnx
 
+# Allow tiny 1.17 MB trained LoRA adapter (no raw data) for instant clone-and-run demo
+!trained_adapter/
+!trained_adapter/**
+
 # Python / tooling
 __pycache__/
 *.py[cod]

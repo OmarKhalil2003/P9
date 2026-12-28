@@ -15,6 +15,7 @@ RUN pip install --upgrade pip && \
 COPY src/ ./src/
 COPY scripts/ ./scripts/
 COPY app/ ./app/
+COPY trained_adapter/ ./trained_adapter/
 COPY data/cultural_metaphors_sw.json ./data/cultural_metaphors_sw.json
 COPY experiments/ ./experiments/
 COPY paper/figures/ ./paper/figures/
